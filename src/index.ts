@@ -4986,7 +4986,6 @@ app.get('/ratgeber/:slug', async (c) => {
       <div class="ratgeber-article__content">${article.content}</div>${faqHtml}
       <div class="ratgeber-article__cta">
         <div class="ratgeber-cta-box">
-          <div class="ratgeber-cta-box__icon"><i class="fas fa-hand-holding-heart"></i></div>
           <div>
             <h3 class="ratgeber-cta-box__title">Auxilium hilft Ihnen pers&ouml;nlich</h3>
             <p class="ratgeber-cta-box__text">Sie haben Fragen zu diesem Thema? Kristina Bronner steht Ihnen f&uuml;r eine pers&ouml;nliche Erstberatung zur Verf&uuml;gung.</p>
