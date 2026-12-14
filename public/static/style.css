@@ -2661,3 +2661,16 @@ textarea:focus:not(:focus-visible) {
   }
 }
 
+
+/* Ratgeber-Tabelle: auf Smartphones als gestapelte Karten */
+.ratgeber-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ratgeber-table th { text-align: left; padding: 9px 10px; background: #FBF7F2; border: 1px solid #E8D9C5; font-weight: 700; }
+.ratgeber-table td { padding: 9px 10px; border: 1px solid #E8D9C5; vertical-align: top; }
+@media (max-width: 640px) {
+  .ratgeber-table thead { display: none; }
+  .ratgeber-table, .ratgeber-table tbody, .ratgeber-table tr, .ratgeber-table td { display: block; width: 100%; }
+  .ratgeber-table tr { margin-bottom: 14px; border: 1px solid #E8D9C5; border-radius: 10px; overflow: hidden; }
+  .ratgeber-table td { border: 0; border-top: 1px solid #F0E8DE; padding: 8px 12px; }
+  .ratgeber-table td:first-child { background: #FBF7F2; border-top: 0; font-weight: 700; }
+  .ratgeber-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-light); margin-bottom: 2px; }
+}

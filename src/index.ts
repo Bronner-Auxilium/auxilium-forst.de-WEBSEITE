@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { serveStatic } from 'hono/cloudflare-workers'
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
+import { pflegereform2027Article } from './ratgeber/pflegereform2027'
 
 type Bindings = { DB: D1Database; MEDIA: KVNamespace; ADMIN_PASSWORD: string }
 const app = new Hono<{ Bindings: Bindings }>()
@@ -4473,6 +4474,7 @@ app.get('/sitemap.xml', async (c) => {
   ]
   // Statische Ratgeber-Slugs
   const ratgeberSlugs = [
+    'pflegereform-2027',
     'verhinderungspflege-richtig-nutzen',
     'pflegegrade-erklaert',
     'pflege-zuhause-statt-pflegeheim',
@@ -4517,7 +4519,8 @@ app.get('/robots.txt', (c) => {
 // RATGEBER / BLOG – 5 statische SEO-Artikel
 // ═══════════════════════════════════════════════════════════════
 
-const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;category:string;intro:string;heroTitle?:string;lead?:string;content:string}> = [
+const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;category:string;intro:string;heroTitle?:string;lead?:string;content:string;[k:string]:any}> = [
+  pflegereform2027Article,
   {
     slug: 'verhinderungspflege-richtig-nutzen',
     title: 'Verhinderungspflege beauftragen – richtig nutzen, bis zu 3.539 € | Auxilium',
@@ -4890,7 +4893,7 @@ app.get('/ratgeber', async (c) => {
   const cards = allArticles.map(a => `
   <article class="ratgeber-card">
     <div class="ratgeber-card__category">${a.category}</div>
-    <h2 class="ratgeber-card__title"><a href="/ratgeber/${a.slug}">${a.title}</a></h2>
+    <h2 class="ratgeber-card__title"><a href="/ratgeber/${a.slug}">${a.cardTitle || a.title}</a></h2>
     <p class="ratgeber-card__intro">${a.intro || a.meta_desc}</p>
     <a href="/ratgeber/${a.slug}" class="ratgeber-card__link">Artikel lesen <i class="fas fa-arrow-right"></i></a>
   </article>`).join('\n')
@@ -4930,8 +4933,42 @@ app.get('/ratgeber/:slug', async (c) => {
     "headline": article.title, "description": article.meta_desc,
     "author": { "@type": "Person", "name": "Kristina Bronner" },
     "publisher": { "@type": "Organization", "name": "Auxilium – Pflegeberatung Forst Baden", "url": "https://www.auxilium-forst.de" },
-    "url": `https://www.auxilium-forst.de/ratgeber/${slug}`
+    "url": `https://www.auxilium-forst.de/ratgeber/${slug}`,
+    ...(article.datePublished ? {
+      "headline": article.heroTitle || article.title,
+      "datePublished": article.datePublished,
+      "dateModified": article.dateModified || article.datePublished,
+      "inLanguage": "de-DE",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": `https://www.auxilium-forst.de/ratgeber/${slug}` },
+      ...(article.image ? { "image": `https://www.auxilium-forst.de${article.image}` } : {})
+    } : {})
   })
+  // Zusätzliche strukturierte Daten nur für Artikel mit FAQ (Breadcrumb + FAQPage)
+  const faqItems: Array<{q:string;a:string}> = Array.isArray(article.faq) ? article.faq : []
+  const extraSchema = faqItems.length ? [
+    JSON.stringify({
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Start", "item": "https://www.auxilium-forst.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://www.auxilium-forst.de/ratgeber" },
+        { "@type": "ListItem", "position": 3, "name": article.heroTitle || article.title, "item": `https://www.auxilium-forst.de/ratgeber/${slug}` }
+      ]
+    }),
+    JSON.stringify({
+      "@context": "https://schema.org", "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    })
+  ].map(j => `<script type="application/ld+json">${j}</script>`).join('') : ''
+  const faqHtml = faqItems.length ? `
+      <section class="ratgeber-faq" aria-labelledby="ratgeber-faq-heading" style="margin-top:48px;">
+        <h2 id="ratgeber-faq-heading" style="font-size:1.3rem;font-weight:700;margin-bottom:8px;">H&auml;ufige Fragen zur ${article.faqTopic || 'Pflegereform 2027'}</h2>
+        <div class="accordion-list">
+          ${faqItems.map((f, i) => `<div class="accordion-item">
+            <button class="accordion-toggle" aria-expanded="false" aria-controls="faq-${slug}-${i + 1}">${f.q}<span class="chevron" aria-hidden="true"><i class="fas fa-chevron-down"></i></span></button>
+            <div class="accordion-body" id="faq-${slug}-${i + 1}"><div class="accordion-body__inner">${f.a}</div></div>
+          </div>`).join('')}
+        </div>
+      </section>` : ''
   const body = ratgeberHero(article.category, article.intro || article.meta_desc, article.heroTitle) + `
 <main id="main-content" tabindex="-1">
 <section class="section">
@@ -4940,13 +4977,13 @@ app.get('/ratgeber/:slug', async (c) => {
       <div class="ratgeber-article__meta">
         <span class="ratgeber-article__category">${article.category}</span>
         <span class="ratgeber-article__divider">&middot;</span>
-        <span class="ratgeber-article__read">ca. 8 Min. Lesezeit</span>
+        <span class="ratgeber-article__read">${article.readTime || 'ca. 8 Min. Lesezeit'}</span>
       </div>
       ${article.heroTitle
         ? `<h2 class="ratgeber-article__title">${article.title}</h2>`
         : `<h1 id="ratgeber-article-heading" class="ratgeber-article__title">${article.title}</h1>`}
       ${(article.lead || article.intro) ? `<p class="ratgeber-article__intro">${article.lead || article.intro}</p>` : ''}
-      <div class="ratgeber-article__content">${article.content}</div>
+      <div class="ratgeber-article__content">${article.content}</div>${faqHtml}
       <div class="ratgeber-article__cta">
         <div class="ratgeber-cta-box">
           <div class="ratgeber-cta-box__icon"><i class="fas fa-hand-holding-heart"></i></div>
@@ -4975,7 +5012,7 @@ app.get('/ratgeber/:slug', async (c) => {
   </div>
 </section>
 </main>`
-  return c.html(layout(article.title, article.meta_desc, body, { ...S, _canonical: '/ratgeber/' + slug, ...(article.keywords ? { _keywords: article.keywords } : {}) }) + `<script type="application/ld+json">${articleSchema}</script>`)
+  return c.html(layout(article.seoTitle || article.title, article.meta_desc, body, { ...S, _canonical: '/ratgeber/' + slug, ...(article.keywords ? { _keywords: article.keywords } : {}) }) + `<script type="application/ld+json">${articleSchema}</script>` + extraSchema)
 })
 
 // ═══════════════════════════════════════════════════════════════
