@@ -29,7 +29,7 @@ const content = `
 <table class="ratgeber-table">
 <thead><tr><th>Leistung</th><th>Bisher</th><th>Ab 2027 / 2028</th></tr></thead>
 <tbody>
-<tr><td><strong>Pflegegeld</strong> (Pflegegrad 2–5)</td><td data-label="Bisher">347 / 599 / 800 / 990 Euro im Monat</td><td data-label="Ab 2027 / 2028">Bleibt wie bisher; ab 01.01.2028 erfolgt für jeden Pflegegrad eine gleiche Steigerung um 9 €</td></tr>
+<tr><td><strong>Pflegegeld</strong> (Pflegegrad 2–5)</td><td data-label="Bisher">je nach Pflegegrad</td><td data-label="Ab 2027 / 2028">Bleibt wie bisher; ab 01.01.2028 erfolgt für jeden Pflegegrad eine gleiche Steigerung um 9 €</td></tr>
 <tr><td><strong>Pflegesachleistung</strong></td><td data-label="Bisher">je nach Pflegegrad</td><td data-label="Ab 2027 / 2028">Bleibt wie bisher</td></tr>
 <tr><td><strong>Entlastungsbetrag</strong> (Pflegegrad 1)</td><td data-label="Bisher">131 € im Monat; die Beträge können monatlich angespart und sogar bis ins Folgejahr (30.06.) mitgenommen werden</td><td data-label="Ab 2027 / 2028">Bestandsschutz bis zum 30. Juni 2028</td></tr>
 <tr><td><strong>Entlastungsbetrag</strong> (Pflegegrad 2 bis 5)</td><td data-label="Bisher">131 € im Monat; die Beträge können monatlich angespart und sogar bis ins Folgejahr (30.06.) mitgenommen werden</td><td data-label="Ab 2027 / 2028">Auszahlung pro Quartal; in Summe 393 €. Nach Ablauf des jeweiligen Quartals verfällt der Entlastungsbetrag.</td></tr>
@@ -42,7 +42,7 @@ const content = `
 
 <h2>Erläuterung zum Entlastungsbetrag: 393 € pro Quartal statt 131 € jeden Monat</h2>
 <p>Der Entlastungsbetrag bleibt bei den Pflegegraden 2 bis 5 erhalten. Ursprünglich sollte er durch das Sozialraumbudget ersetzt werden. Nach aktuellem Stand ist das Sozialraumbudget jedoch hinfällig. Ab dem 01. Januar 2027 ändert sich allerdings der Anspruch: aus den bisherigen monatlichen 131 € wird ein Quartalsbetrag in Höhe von 393 €. Rechnerisch entspricht das genau 3 x 131 € wie zuvor.</p>
-<p>Im neuen Jahr verändert sich der Umgang mit dem Geld. Ab 2027 können Sie den Quartalsbetrag beliebig von Januar bis März einsetzen. Wird das Geld bis zum Ende des Quartals nicht eingesetzt, kann es nicht mehr wie bisher angespart werden, sondern verfällt.</p>
+<p>Im neuen Jahr verändert sich der Umgang mit dem Geld. Ab 2027 können Sie den Quartalsbetrag beliebig von Januar bis März einsetzen. Wird das Geld bis zum Ende des Quartals nicht verbraucht, kann es nicht mehr wie bisher angespart werden, sondern verfällt.</p>
 <p>Der Betrag lässt sich weiterhin für die Tages- und Nachtpflege, für die Kurzzeitpflege, für Betreuungsdienste sowie für anerkannte Angebote zur Unterstützung im Alltag einsetzen, etwa Haushaltshilfe oder Alltagsbegleitung, wie sie auch <a href="/leistungen" style="color:var(--accent);">Auxilium durch Kristina Bronner</a> anbietet. Die bis Ende 2026 geltende Monatsregel beschreibt der Ratgeber zum <a href="/ratgeber/entlastungsbetrag-131-euro-nutzen" style="color:var(--accent);">Entlastungsbetrag</a>.</p>
 
 <h2>Erläuterung zur Verhinderungspflege, Kurzzeitpflege und dem neuen Überbrückungsbetrag</h2>
@@ -53,7 +53,7 @@ const content = `
 <li>Pflegegrad 4: bis zu 2.375 €</li>
 <li>Pflegegrad 5: bis zu 3.000 €</li>
 </ul>
-<p>Aus dem bisherigen Jahresbetrag von 3.539 € wird der sogenannte Überbrückungsbetrag für die Pflegegrade 2 bis 5. Daraus soll eine gegebenenfalls nötige Kurzzeitpflege oder eine ambulante Pflegesachleistung in pflegerischen Akutsituationen bezahlt werden.</p>
+<p>Aus dem bisherigen Jahresbetrag von 3.539 € wird der sogenannte <b>Überbrückungsbetrag</b> für die Pflegegrade 2 bis 5. Daraus soll eine gegebenenfalls nötige Kurzzeitpflege oder eine ambulante Pflegesachleistung in <b>pflegerischen Akutsituationen</b> bezahlt werden.</p>
 <p>Wird für die selbst organisierte Verhinderungspflege bei Pflegegrad 3 beispielsweise der Höchstbetrag von 1.650 € verwendet, wird dieses Geld vom Gesamtbetrag von 3.539 € abgezogen. Es bleiben dann noch 1.889 € für eine Kurzzeitpflege oder eine Akutsituation. Wie die Verhinderungspflege bis Ende 2026 funktioniert, steht im Ratgeber <a href="/ratgeber/verhinderungspflege-richtig-nutzen" style="color:var(--accent);">Verhinderungspflege richtig nutzen</a>.</p>
 
 <h2>Erläuterung zu den Pflegegraden ab 2027</h2>
