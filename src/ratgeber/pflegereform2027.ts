@@ -80,13 +80,7 @@ export const pflegereform2027Faq: RatgeberFaq[] = [
   { q: 'Muss ich wegen der Pflegereform einen neuen Antrag stellen?',
     a: 'Für die bestehenden Leistungen nach aktuellem Stand nicht. Versicherte müssen nichts unternehmen, bei Änderungen informieren die Pflegekassen voraussichtlich schriftlich. Wie Ihre eigene Pflegekasse vorgeht, erfahren Sie am schnellsten durch eine kurze Nachfrage dort.' },
   { q: 'Kann mein Pflegegrad 2027 herabgestuft werden?',
-    a: 'Nicht allein wegen der Reform. Bestehende Pflegegrade bleiben nach Angaben des Bundestags (Bestandsschutz) bestehen, bis die Pflegekasse neu begutachtet. Die strengeren Maßstäbe sollen vor allem bei Neuanträgen und Höherstufungen greifen.' },
-  { q: 'Steigen 2027 die Beiträge zur Pflegeversicherung?',
-    a: 'Der allgemeine Beitragssatz soll bei 3,6 Prozent bleiben. Für einzelne Gruppen wird es teurer: Kinderlose zahlen einen um 0,3 Punkte höheren Zuschlag (insgesamt 4,5 Prozent), die Beitragsbemessungsgrenze steigt zusätzlich um 300 Euro im Monat, und Minijobs werden beitragspflichtig. Für beitragsfrei mitversicherte Ehepartner kommt ab 2028 ein Zuschlag von 0,52 Prozent.' },
-  { q: 'Gilt die Reform auch für Pflegeheime?',
-    a: 'Die Reform zielt nach aktuellem Stand auf die ambulante Pflege. Die großen Änderungen betreffen also Menschen, die zu Hause gepflegt werden. Für Heimbewohner nennen die ausgewerteten Veröffentlichungen keine nennenswerten Änderungen, endgültig klar ist das erst mit dem verkündeten Gesetzestext.' },
-  { q: 'Gibt es für Bruchsal oder Baden-Württemberg andere Regeln?',
-    a: 'Nein, die Pflegereform ist ein Bundesgesetz und gilt überall gleich. Vor Ort unterscheiden sich die Angebote, zum Beispiel welche anerkannten Entlastungsdienste es gibt. Bei der Auswahl hilft eine Pflegeberatung in Ihrer Nähe.' }
+    a: 'Nicht allein wegen der Reform. Bestehende Pflegegrade bleiben nach Angaben des Bundestags (Bestandsschutz) bestehen, bis die Pflegekasse neu begutachtet. Die strengeren Maßstäbe sollen vor allem bei Neuanträgen und Höherstufungen greifen.' }
 ]
 
 export const pflegereform2027Article = {
