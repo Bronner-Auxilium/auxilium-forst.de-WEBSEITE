@@ -9,7 +9,7 @@ const content = `
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/pflegereform-2027-unterlagen-kuechentisch.webp" type="image/webp">
-    <img src="/static/pflegereform-2027-unterlagen-kuechentisch.jpg" alt="Pflegereform 2027: Was sich für Pflegebedürftige und Angehörige ändert" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
+    <img src="/static/pflegereform-2027-unterlagen-kuechentisch.jpg" alt="Pflegereform 2027: Welche Änderungen auf Pflegebedürftige und ihre Angehörigen zukommen" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Bescheide, Kalender und Notizen: Wer die Änderungen kennt, kann die Pflegeleistungen für 2027 in Ruhe planen. (KI-generiertes Bild)</figcaption>
 </figure>

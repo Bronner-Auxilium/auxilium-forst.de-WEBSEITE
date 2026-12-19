@@ -4534,7 +4534,7 @@ const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;catego
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/ratgeber-verhinderungspflege.webp" type="image/webp">
-    <img src="/static/ratgeber-verhinderungspflege.jpg" alt="Pflegekraft hält Seniorin einfühlsam die Hand – Verhinderungspflege durch Auxilium in Forst Baden" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
+    <img src="/static/ratgeber-verhinderungspflege.jpg" alt="Verhinderungspflege verständlich erklärt!" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Professionelle Verhinderungspflege: Auxilium übernimmt, wenn die Hauptpflegeperson eine Auszeit braucht.</figcaption>
 </figure>
@@ -4628,7 +4628,7 @@ const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;catego
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/ratgeber-pflegegrade.webp" type="image/webp">
-    <img src="/static/ratgeber-pflegegrade.jpg" alt="Pflegeberaterin bespricht Pflegegrad-Unterlagen mit älterem Ehepaar – persönliche Erstberatung bei Auxilium Forst Baden" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
+    <img src="/static/ratgeber-pflegegrade.jpg" alt="Die 5 Pflegegrade" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Der richtige Pflegegrad entscheidet über Ihren Leistungsanspruch – Auxilium begleitet Sie durch den gesamten Begutachtungsprozess.</figcaption>
 </figure>
@@ -4717,7 +4717,7 @@ const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;catego
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/ratgeber-pflege-zuhause.webp" type="image/webp">
-    <img src="/static/ratgeber-pflege-zuhause.jpg" alt="Senior genießt Tee zu Hause mit Pflegekraft – häusliche Pflege statt Pflegeheim durch Auxilium Forst Baden" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
+    <img src="/static/ratgeber-pflege-zuhause.jpg" alt="Die Alternative zum Pflegeheim" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Das eigene Zuhause als bester Ort zum Älterwerden – Auxilium macht häusliche Pflege professionell und finanzierbar.</figcaption>
 </figure>
@@ -4778,7 +4778,7 @@ const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;catego
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/ratgeber-entlastungsbetrag.webp" type="image/webp">
-    <img src="/static/ratgeber-entlastungsbetrag.jpg" alt="Glückliche Seniorin mit Kaffeetasse im Garten – Entlastungsbetrag 131 Euro für häusliche Betreuung durch Auxilium" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
+    <img src="/static/ratgeber-entlastungsbetrag.jpg" alt="131 Euro im Monat für Betreuung und Entlastungsleistungen" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Der Entlastungsbetrag ermöglicht professionelle Betreuung zu Hause – Auxilium rechnet direkt mit der Pflegekasse ab.</figcaption>
 </figure>
@@ -4829,7 +4829,7 @@ const RATGEBER_ARTICLES: Array<{slug:string;title:string;meta_desc:string;catego
 <figure style="margin:0 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.10);">
   <picture>
     <source srcset="/static/ratgeber-pflegende-angehoerige.webp" type="image/webp">
-    <img src="/static/ratgeber-pflegende-angehoerige.webp" alt="Pflegende Angehörige – Frauen lachen gemeinsam, Entlastung durch Auxilium Forst Baden" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;object-position:center bottom;display:block;">
+    <img src="/static/ratgeber-pflegende-angehoerige.webp" alt="Wie pflegende Angehörige entlastet werden können" width="820" height="420" loading="lazy" style="width:100%;height:420px;object-fit:cover;object-position:center bottom;display:block;">
   </picture>
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Pflegende Angehörige tragen enorme Last – Auxilium bietet Entlastung, damit Sie durchhalten können.</figcaption>
 </figure>
