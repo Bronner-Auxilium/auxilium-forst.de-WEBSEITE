@@ -14,10 +14,6 @@ const content = `
   <figcaption style="font-size:0.8rem;color:var(--text-light);padding:8px 12px;background:#FBF7F2;">Bescheide, Kalender und Notizen: Wer die Änderungen kennt, kann die Pflegeleistungen für 2027 in Ruhe planen. (KI-generiertes Bild)</figcaption>
 </figure>
 
-<blockquote>
-<p><strong>Stand: 13. Dezember 2026.</strong> Der Bundestag hat das Gesetz am 11. Dezember 2026 beschlossen. Der Bundesrat soll sich am 18. Dezember 2026 damit befassen, anschließend soll die Verkündung im Bundesgesetzblatt erfolgen. Dieser Ratgeber stützt sich auf bisherige Veröffentlichungen der Bundesregierung und des Bundestags sowie auf Informationen von Pflegekassen und Pflegeportalen (die Quellen werden am Ende des Artikels genannt).</p>
-</blockquote>
-
 <h2>Weshalb soll es im Jahr 2027 eine Pflegereform geben?</h2>
 <p>Nach Angaben der Bundesregierung fehlt der Pflegeversicherung Geld. Im Jahr 2027 sollen es 7,6 Milliarden Euro sein, im Jahr 2028 wohl mehr als 15 Milliarden Euro. Das Ziel ist deshalb, den allgemeinen Beitragssatz der Pflegeversicherung bei 3,6 Prozent stabil zu halten, die Ausgaben zu begrenzen und die Einnahmen insgesamt zu erhöhen.</p>
 <p>Der erste Regierungsentwurf war für Pflegebedürftige und ihre Angehörigen ein herber Schlag ins Gesicht. So sollte die Verhinderungspflege zur Entlastung der pflegenden Angehörigen komplett entfallen. Auch der Entlastungsbetrag sollte jeden Monat verfallen, wenn er nicht im selben Monat aufgebraucht wird. Glücklicherweise wurde im Gesetzgebungsverfahren vieles zugunsten der Pflegebedürftigen abgemildert oder gestrichen.</p>
@@ -65,9 +61,6 @@ const content = `
 <li>Pflegegrad 4 und 5: unverändert</li>
 </ul>
 <p>Wie die Einstufung grundsätzlich funktioniert, erklärt der Ratgeber <a href="/ratgeber/pflegegrade-erklaert" style="color:var(--accent);">Pflegegrade einfach erklärt</a>.</p>
-
-<h2>Was noch offen ist</h2>
-<p>Der Bundesrat muss sich noch mit dem Gesetz befassen. Da es sich um ein Einspruchsgesetz handelt, könnte er den Vermittlungsausschuss anrufen und den Zeitplan verzögern. Verbindlich ist daher erst der im Bundesgesetzblatt verkündete Text. Das gilt auch für die genauen Punktgrenzen der Pflegegrade und für die Frage, ob und wie lange ungenutzte Entlastungsbeträge aus 2026 noch ins neue Jahr mitgenommen werden können. Dazu gibt es bisher unterschiedliche Angaben, fragen Sie hier am besten bei Ihrer Pflegekasse nach.</p>
 
 <p style="font-size:0.85rem;color:var(--text-light);"><strong>Quellen:</strong> <a href="https://www.bundesregierung.de/breg-de/aktuelles/pflegeneuordnungsgesetz-2454862" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Bundesregierung: Im Bundestag beschlossen – Pflegeneuordnungsgesetz</a>; <a href="https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Deutscher Bundestag: Pflegereform mit zahlreichen Änderungen beschlossen</a>; <a href="https://www.barmer.de/unsere-leistungen/pflege/pflegereform-2027" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Barmer: Pflegereform 2027</a> (Stand 11.12.2026); <a href="https://www.pflege.de/pflegegesetz-pflegerecht/pflegeneuordnungsgesetz-pnog/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">pflege.de: Pflegeneuordnungsgesetz (PNOG)</a>.</p>
 
