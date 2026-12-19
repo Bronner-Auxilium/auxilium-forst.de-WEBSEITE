@@ -103,7 +103,7 @@ export const pflegereform2027Article = {
   heroTitle: 'Pflegereform 2027: Welche Änderungen auf Pflegebedürftige und ihre Angehörigen zukommen',
   meta_desc: 'Pflegereform 2027 beschlossen: Was bei Pflegegeld, Entlastungsbetrag, Verhinderungspflege und Pflegegrad gilt – und was noch offen ist. Mit FAQ & Quellen.',
   keywords: 'Pflegereform 2027, Was ändert sich bei der Pflege ab 2027, Pflegegeld 2027, Pflegereform 2027 Pflegegrad',
-  cardTitle: 'Pflegereform 2027: Was sich ändert und was noch offen ist',
+  cardTitle: 'Pflegereform 2027: Was sich ändert',
   category: 'Aktuelles',
   intro: 'Die Pflegereform 2027 wurde am 11.12.2026 im Bundestag beschlossen. Welche Änderungen beim Pflegegeld, dem Entlastungsbetrag und der Verhinderungspflege neu sind, erfahren Sie im folgenden Artikel.',
   lead: 'Die Pflegereform 2027, das „Pflegeneuordnungsgesetz“ (PNOG), wurde am 11. Dezember 2026 beschlossen. Die meisten Regelungen sollen zum 1. Januar 2027 in Kraft treten. Für die meisten Menschen, die zu Hause gepflegt werden, ändert sich zum Glück weniger als ursprünglich befürchtet: Das Pflegegeld, die Pflegesachleistungen sowie die bereits bestehenden Pflegegrade bleiben im Jahr 2027 unverändert. Beim Entlastungsbetrag, bei der Verhinderungspflege und beim neu eingestuften Pflegegrad 1 gibt es ab 2027 jedoch Neuerungen. Lesen Sie in diesem Ratgeber, was beschlossen wurde, wen es betrifft und was noch offen bleibt.',
