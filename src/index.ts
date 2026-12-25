@@ -5,7 +5,7 @@ import { pflegereform2027Article } from './ratgeber/pflegereform2027'
 
 type Bindings = { DB: D1Database; MEDIA: KVNamespace; ADMIN_PASSWORD: string }
 // Cache-Busting für statische Dateien: bei jedem Deploy mit geänderten CSS/JS-Dateien erhöhen
-const ASSET_V = '20261225b'
+const ASSET_V = '20261225c'
 
 const app = new Hono<{ Bindings: Bindings }>()
 
@@ -552,12 +552,27 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
       }
       function fit() {
         var cards = slides.map(function(s) { return s.querySelector('.testimonial-card'); });
+        var openOnes = slides.filter(function(s) { return s.classList.contains('is-open'); });
+        openOnes.forEach(function(s) { s.classList.remove('is-open'); });
         cards.forEach(function(c) { c.style.minHeight = ''; });
+        var base = 0;
+        cards.forEach(function(c) { base = Math.max(base, c.offsetHeight); });
+        openOnes.forEach(function(s) { s.classList.add('is-open'); });
+        cards.forEach(function(c) { c.style.minHeight = base + 'px'; });
         var max = 0;
         for (var i = cur; i < cur + perView; i++) max = Math.max(max, cards[i].offsetHeight);
-        for (var j = cur; j < cur + perView; j++) cards[j].style.minHeight = max + 'px';
         wrapper.style.height = (max + 24) + 'px';
       }
+      function closeAll() {
+        slides.forEach(function(s) {
+          if (!s.classList.contains('is-open')) return;
+          s.classList.remove('is-open');
+          var b = s.querySelector('.testimonial-card__more');
+          b.textContent = 'Weiterlesen';
+          b.setAttribute('aria-expanded', 'false');
+        });
+      }
+      function nav(n) { closeAll(); goTo(n); }
       function setupMore() {
         slides.forEach(function(s) {
           var txt = s.querySelector('.testimonial-card__text');
@@ -587,11 +602,11 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
           fit();
         };
       });
-      document.getElementById('testPrev').onclick = function() { goTo(cur - 1); };
-      document.getElementById('testNext').onclick = function() { goTo(cur + 1); };
-      dots.forEach(function(d) { d.onclick = function() { goTo(parseInt(this.dataset.idx, 10)); }; });
+      document.getElementById('testPrev').onclick = function() { nav(cur - 1); };
+      document.getElementById('testNext').onclick = function() { nav(cur + 1); };
+      dots.forEach(function(d) { d.onclick = function() { nav(parseInt(this.dataset.idx, 10)); }; });
       section.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowLeft') { goTo(cur - 1); } else if (e.key === 'ArrowRight') { goTo(cur + 1); }
+        if (e.key === 'ArrowLeft') { nav(cur - 1); } else if (e.key === 'ArrowRight') { nav(cur + 1); }
       });
       var sx = null, sy = null;
       wrapper.addEventListener('touchstart', function(e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -599,7 +614,7 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
         if (sx === null) return;
         var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
         sx = null;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) nav(dx < 0 ? cur + 1 : cur - 1);
       }, { passive: true });
       function relayout() { calcView(); setupMore(); goTo(cur); }
       var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(relayout, 150); });
