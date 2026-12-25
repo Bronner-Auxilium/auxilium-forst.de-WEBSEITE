@@ -508,6 +508,7 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
               <div class="testimonial-card__body">
                 <div class="testimonial-card__quote" aria-hidden="true">&bdquo;</div>
                 <p class="testimonial-card__text">${t.text.replace(/&amp;/g,'&')}</p>
+                <button type="button" class="testimonial-card__more" hidden aria-expanded="false">Weiterlesen</button>
               </div>
               ${t.source_url ? `<p class="testimonial-card__source"><a href="${String(t.source_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${sourceLinkLabel(String(t.source_url))}</a></p>` : ''}
             </div>
@@ -525,22 +526,54 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
     </div>
     <script>
     (function() {
+      var section = document.querySelector('.testimonials-section');
+      var wrapper = document.querySelector('.testimonials-wrapper');
       var track = document.getElementById('testimonialsTrack');
+      var slides = document.querySelectorAll('.testimonial-slide');
       var dots = document.querySelectorAll('.testimonials-dot');
       var cur = 0, total = ${dbTestimonials.length}, timer;
+      section.classList.add('js-clamp');
+      function fit() { wrapper.style.height = slides[cur].offsetHeight + 'px'; }
+      function setupMore() {
+        slides.forEach(function(s) {
+          var txt = s.querySelector('.testimonial-card__text');
+          var btn = s.querySelector('.testimonial-card__more');
+          if (s.classList.contains('is-open')) { btn.hidden = false; return; }
+          btn.hidden = !(txt.scrollHeight > txt.clientHeight + 2);
+        });
+        fit();
+      }
       function goTo(n) {
         cur = (n + total) % total;
         track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+        slides.forEach(function(s, i) { if (i === cur) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
         dots.forEach(function(d,i) {
           d.classList.toggle('active', i === cur);
           d.setAttribute('aria-selected', i === cur ? 'true' : 'false');
         });
+        fit();
       }
-      document.getElementById('testPrev').onclick = function() { clearInterval(timer); goTo(cur-1); startTimer(); };
-      document.getElementById('testNext').onclick = function() { clearInterval(timer); goTo(cur+1); startTimer(); };
+      slides.forEach(function(s) {
+        var btn = s.querySelector('.testimonial-card__more');
+        btn.onclick = function() {
+          var open = s.classList.toggle('is-open');
+          btn.textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          clearInterval(timer);
+          fit();
+          if (!open) startTimer();
+        };
+      });
+      var prev = document.getElementById('testPrev'), next = document.getElementById('testNext');
+      if (prev) prev.onclick = function() { clearInterval(timer); goTo(cur-1); startTimer(); };
+      if (next) next.onclick = function() { clearInterval(timer); goTo(cur+1); startTimer(); };
       dots.forEach(function(d) { d.onclick = function() { clearInterval(timer); goTo(parseInt(this.dataset.idx)); startTimer(); }; });
-      function startTimer() { timer = setInterval(function() { goTo(cur+1); }, 5000); }
-      startTimer();
+      function anyOpen() { return !!document.querySelector('.testimonial-slide.is-open'); }
+      function startTimer() { clearInterval(timer); if (anyOpen()) return; timer = setInterval(function() { goTo(cur+1); }, 7000); }
+      var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(setupMore, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setupMore);
+      window.addEventListener('load', setupMore);
+      setupMore(); goTo(0); startTimer();
     })();
     </script>` : ''}
   </div>
@@ -3309,7 +3342,7 @@ function cleanSourceUrl(v: any): string {
 function sourceLinkLabel(url: string): string {
   try {
     const h = new URL(url).hostname.toLowerCase()
-    if (h.includes('google.') || h === 'g.page' || h.endsWith('.g.page') || h === 'goo.gl' || h.endsWith('.goo.gl')) return 'Original-Rezension bei Google anzeigen'
+    if (h.includes('google.') || h === 'g.page' || h.endsWith('.g.page') || h === 'goo.gl' || h.endsWith('.goo.gl') || h === 'g.co' || h.endsWith('.g.co')) return 'Original-Rezension bei Google anzeigen'
   } catch {}
   return 'Original-Rezension anzeigen'
 }

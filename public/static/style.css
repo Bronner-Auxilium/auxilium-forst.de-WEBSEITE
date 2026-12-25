@@ -2682,11 +2682,23 @@ textarea:focus:not(:focus-visible) {
 .testimonial-card__source i { font-size: 0.75rem; margin-right: 4px; }
 
 /* Kundenstimmen: Kopfzeile (Name links, Sterne rechts), darunter Text und Link */
-.testimonial-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.testimonial-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .testimonial-card__header .testimonial-card__stars { margin: 0; white-space: nowrap; font-size: 1.1rem; }
-.testimonial-card__body { position: relative; }
-.testimonial-card__body { padding-top: 30px; }
-.testimonial-card__body .testimonial-card__quote { top: -24px; left: -4px; font-size: 3rem; }
-.testimonial-card__body .testimonial-card__text { padding-top: 0; margin-bottom: 18px; }
+/* Anführungszeichen: normaler Block über dem Text (kein absolutes Positionieren) */
+.testimonial-card__body .testimonial-card__quote { position: static; display: block; height: 30px; margin: 0 0 6px; font-size: 3.6rem; line-height: 1; opacity: 0.35; transform: translateY(-22px); }
+.testimonial-card__body .testimonial-card__text { padding-top: 0; margin-bottom: 14px; }
 .testimonial-card .testimonial-card__source { margin: 0; }
-@media (max-width: 520px) { .testimonial-card { padding: 28px 22px; } }
+/* Jede Karte nur so hoch wie ihr Inhalt, Wrapper passt sich per JS an die aktive Karte an */
+.testimonials-track { align-items: flex-start; }
+.testimonials-wrapper { transition: height 0.35s ease; }
+/* Lange Texte: optisch kürzen (nur mit JS), voller Text bleibt im HTML */
+.testimonials-section.js-clamp .testimonial-slide:not(.is-open) .testimonial-card__text {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden;
+}
+.testimonial-card__more { background: none; border: 0; padding: 0; margin: 0 0 14px; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.testimonial-card__more:hover { text-decoration: none; }
+.testimonial-card__more[hidden] { display: none; }
+@media (max-width: 520px) {
+  .testimonial-card { padding: 24px 20px; }
+  .testimonials-section.js-clamp .testimonial-slide:not(.is-open) .testimonial-card__text { -webkit-line-clamp: 8; line-clamp: 8; }
+}
