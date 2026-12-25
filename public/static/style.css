@@ -2712,3 +2712,13 @@ textarea:focus:not(:focus-visible) {
 /* Einheitliche Kartenhöhe: Quelle-Link rutscht nach unten */
 .testimonial-card { display: flex; flex-direction: column; }
 .testimonial-card__body { flex: 1 1 auto; }
+
+/* Vorlese-Leiste (Web Speech API) */
+.tts[hidden] { display: none; }
+.tts { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.tts__inner { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.tts__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.tts__btn:hover { background: var(--accent); color: #fff; }
+.tts__btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.tts__btn[hidden] { display: none; }
+.tts.is-active .tts__btn--play { background: var(--accent); color: #fff; }

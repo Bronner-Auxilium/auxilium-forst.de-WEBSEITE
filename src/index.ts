@@ -5,7 +5,7 @@ import { pflegereform2027Article } from './ratgeber/pflegereform2027'
 
 type Bindings = { DB: D1Database; MEDIA: KVNamespace; ADMIN_PASSWORD: string }
 // Cache-Busting für statische Dateien: bei jedem Deploy mit geänderten CSS/JS-Dateien erhöhen
-const ASSET_V = '20261225c'
+const ASSET_V = '20261225d'
 
 const app = new Hono<{ Bindings: Bindings }>()
 
@@ -380,6 +380,19 @@ app.get('/', async (c) => {
       </a>`).join('\n')
 
   const body = `
+<div id="tts" class="tts" role="region" aria-label="Vorlesefunktion" hidden>
+  <div class="container tts__inner">
+    <button type="button" id="ttsPlay" class="tts__btn tts__btn--play" aria-pressed="false">
+      <i id="ttsPlayIcon" class="fas fa-volume-up" aria-hidden="true"></i>
+      <span id="ttsPlayLabel">Seite vorlesen</span>
+    </button>
+    <button type="button" id="ttsStop" class="tts__btn tts__btn--stop" hidden>
+      <i class="fas fa-stop" aria-hidden="true"></i>
+      <span>Stopp</span>
+    </button>
+    <span id="ttsStatus" class="sr-only" role="status" aria-live="polite"></span>
+  </div>
+</div>
 <main id="main-content" tabindex="-1">
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero__bg-shapes" aria-hidden="true">
@@ -520,14 +533,14 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
       </div>
     </div>
     ${dbTestimonials.length > 1 ? `
-    <div class="testimonials-controls" aria-label="Kundenstimmen blättern">
+    <div class="testimonials-controls" aria-label="Kundenstimmen blättern" data-no-speech>
       <button type="button" class="testimonials-btn" id="testPrev" aria-label="Vorherige Kundenstimme"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
       <div class="testimonials-dots" aria-hidden="true">
         ${dbTestimonials.map((_: any, i: number) => `<button type="button" class="testimonials-dot${i===0?' active':''}" data-idx="${i}" tabindex="-1"></button>`).join('')}
       </div>
       <button type="button" class="testimonials-btn" id="testNext" aria-label="N&auml;chste Kundenstimme"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
     </div>
-    <p class="testimonials-count" id="testCount" aria-live="polite"></p>
+    <p class="testimonials-count" id="testCount" aria-live="polite" data-no-speech></p>
     <script>
     (function() {
       var section = document.querySelector('.testimonials-section');
@@ -674,7 +687,8 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
     </div>
   </div>
 </section>
-</main>`
+</main>
+<script src="/static/vorlesen.js?v=${ASSET_V}" defer></script>`
   return c.html(layout('Pflegeberatung Bruchsal &amp; Pflegeberatung Forst &ndash; Hauswirtschaftliche Hilfe Forst | Auxilium', 'Ihre Pflegeberatung Bruchsal &amp; Pflegeberatung Forst: Betreuung, Hauswirtschaftliche Hilfe Forst (Baden) &ndash; feste Bezugsperson, Abrechnung &uuml;ber die Pflegekasse.', body, { ...S, _keywords: 'pflegeberatung bruchsal, pflegeberatung forst, hauswirtschaftliche hilfe forst, pflegeberatung, pflege zu hause, betreuung und hauswirtschaft' }))
 })
 
