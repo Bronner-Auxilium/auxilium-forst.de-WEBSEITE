@@ -4,6 +4,9 @@ import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 import { pflegereform2027Article } from './ratgeber/pflegereform2027'
 
 type Bindings = { DB: D1Database; MEDIA: KVNamespace; ADMIN_PASSWORD: string }
+// Cache-Busting für statische Dateien: bei jedem Deploy mit geänderten CSS/JS-Dateien erhöhen
+const ASSET_V = '20261225b'
+
 const app = new Hono<{ Bindings: Bindings }>()
 
 // Admin-Passwort wird als Cloudflare Secret gesetzt (wrangler secret put ADMIN_PASSWORD)
@@ -139,9 +142,9 @@ function layout(title: string, description: string, body: string, S: Record<stri
 <meta property="og:site_name" content="Auxilium – Pflegeberatung Forst Baden">
 <link rel="canonical" href="https://www.auxilium-forst.de${S._canonical||''}">
 <title>${title}</title>
-<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=${ASSET_V}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=${ASSET_V}">
 <!-- Favicon: Auxilium Logo -->
 <link rel="icon" type="image/png" href="/static/logo.png">
 <link rel="apple-touch-icon" href="/static/logo.png">
@@ -284,7 +287,7 @@ ${body}
 <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
   <i class="fas fa-chevron-up" aria-hidden="true"></i>
 </button>
-<script src="/static/app.js" defer></script>
+<script src="/static/app.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
 }
@@ -3201,9 +3204,9 @@ app.get('/admin/stellenangebote/:id/flyer', async (c) => {
 <head>
 <meta charset="UTF-8">
 <title>Flyer: ${job.title}</title>
-<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/fonts/fonts.css?v=${ASSET_V}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=${ASSET_V}">
 <style>
   @page { size: A4; margin: 0; }
   body { margin: 0; padding: 0; background: white; font-family: 'Inter', sans-serif; }
