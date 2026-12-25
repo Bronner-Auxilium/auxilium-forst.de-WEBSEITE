@@ -1503,9 +1503,9 @@ app.get('/pflege/bruchsal-76646', async (c) => {
   })
 
   const body = pageHero(
-    'Pflege in 76646',
+    'Pflegeberatung Bruchsal',
     'Pflegeberatung &amp; Betreuung in Bruchsal &ndash; 76646',
-    'Pers&ouml;nlich vor Ort &ndash; Betreuung, Hauswirtschaft und Pflegeberatung in Bruchsal.',
+    'Betreuung, Hauswirtschaft und Pflegeberatung in Bruchsal.',
     'Bruchsal'
   ) + `
 <script type="application/ld+json">${structuredData}</script>
@@ -1515,8 +1515,7 @@ app.get('/pflege/bruchsal-76646', async (c) => {
     <div class="text-center mb-12">
       <span class="section-label">Pflege in Bruchsal</span>
       <h2>Pflegeberatung in Bruchsal</h2>
-      <p>Als Ihre pers&ouml;nliche Pflegeberatung und Alltagsbegleitung bin ich f&uuml;r Sie direkt vor Ort &ndash;
-      Keine wechselnden Kr&auml;fte, sondern eine feste Bezugsperson,
+      <p>Als Ihre pers&ouml;nliche Pflegeberatung und Alltagsbegleitung bin ich f&uuml;r Sie direkt vor Ort. Keine wechselnden Kr&auml;fte, sondern eine feste Bezugsperson,
       die Sie und Ihre Familie kennt.</p>
     </div>
     <div class="grid-3">
@@ -1547,7 +1546,7 @@ app.get('/pflege/bruchsal-76646', async (c) => {
     <div class="text-center mb-12">
       <span class="section-label">Alle Stadtteile</span>
       <h2>Betreuung zu Hause &ndash; in allen Stadtteilen von Bruchsal</h2>
-      <p>Ob in Bruchsal (inkl. aller Ortsteile wie B&uuml;chenau, Heidelsheim, Helmsheim, Obergrombach oder Untergrombach) und Umgebung sind mein Team und ich bin
+      <p>Ob in Bruchsal (inkl. aller Ortsteile wie B&uuml;chenau, Heidelsheim, Helmsheim, Obergrombach oder Untergrombach) und Umgebung sind mein Team und ich
       f&uuml;r Sie da. Mit einer festen Bezugsperson, flexiblen Einsatzzeiten und dem
       Kombipaket aus Betreuung und Hauswirtschaft in einem Termin.</p>
     </div>
