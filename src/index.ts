@@ -298,7 +298,7 @@ function pageHero(label: string, title: string, subtitle: string, breadcrumb: st
       <span class="sep" aria-hidden="true">&rsaquo;</span>
       <span class="current" aria-current="page">${breadcrumb}</span>
     </nav>
-    <span class="section-label">${label}</span>
+    ${label ? `<span class="section-label">${label}</span>` : ''}
     <h1 id="page-heading">${title}</h1>
     <p style="max-width:540px;margin-top:14px;font-size:1rem;">${subtitle}</p>
   </div>
@@ -1503,8 +1503,8 @@ app.get('/pflege/bruchsal-76646', async (c) => {
   })
 
   const body = pageHero(
-    'Pflegeberatung Bruchsal',
-    'Pflegeberatung &amp; Betreuung in Bruchsal &ndash; 76646',
+    '',
+    'Pflegeberatung, Betreuung und Hauswirtschaft in Bruchsal',
     'Betreuung, Hauswirtschaft und Pflegeberatung in Bruchsal.',
     'Bruchsal'
   ) + `
