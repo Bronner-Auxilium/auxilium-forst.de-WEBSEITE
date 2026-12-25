@@ -356,7 +356,7 @@ app.get('/', async (c) => {
 
   // Lade aktive Testimonials
   const { results: dbTestimonials } = await c.env.DB.prepare(
-    'SELECT * FROM testimonials WHERE active=1 ORDER BY sort_order'
+    'SELECT * FROM testimonials WHERE active=1 ORDER BY sort_order, id'
   ).all<any>()
 
   // Lade Einstellungen
@@ -498,6 +498,7 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
               <div class="testimonial-card__quote" aria-hidden="true">&bdquo;</div>
               <div class="testimonial-card__stars" aria-label="${t.stars} von 5 Sternen">${stars}</div>
               <p class="testimonial-card__text">${t.text.replace(/&amp;/g,'&')}</p>
+              ${t.source_url ? `<p class="testimonial-card__source"><a href="${String(t.source_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${sourceLinkLabel(String(t.source_url))}</a></p>` : ''}
               <div class="testimonial-card__author">
                 <div class="testimonial-card__avatar">${initials}</div>
                 <div>
@@ -3290,8 +3291,28 @@ document.querySelector('[name=employment_type]').addEventListener('change', func
 // ADMIN: TESTIMONIALS / KUNDENSTIMMEN
 // ═══════════════════════════════════════════════════════════════
 
+// Spalte source_url sicherstellen (falls Migration 0015 noch nicht eingespielt wurde)
+async function ensureTestimonialSourceUrl(db: D1Database) {
+  try { await db.prepare('SELECT source_url FROM testimonials LIMIT 1').first() }
+  catch { try { await db.prepare("ALTER TABLE testimonials ADD COLUMN source_url TEXT DEFAULT ''").run() } catch {} }
+}
+// Nur http(s)-Links zulassen
+function cleanSourceUrl(v: any): string {
+  const s = String(v || '').trim()
+  if (!s) return ''
+  try { const u = new URL(s); return (u.protocol === 'http:' || u.protocol === 'https:') ? u.toString() : '' } catch { return '' }
+}
+function sourceLinkLabel(url: string): string {
+  try {
+    const h = new URL(url).hostname.toLowerCase()
+    if (h.includes('google.') || h === 'g.page' || h.endsWith('.g.page') || h === 'goo.gl' || h.endsWith('.goo.gl')) return 'Original-Rezension bei Google anzeigen'
+  } catch {}
+  return 'Original-Rezension anzeigen'
+}
+
 app.get('/admin/testimonials', async (c) => {
   const msg = c.req.query('msg')
+  await ensureTestimonialSourceUrl(c.env.DB)
   const { results: items } = await c.env.DB.prepare(
     'SELECT * FROM testimonials ORDER BY sort_order, id'
   ).all<any>()
@@ -3301,8 +3322,9 @@ app.get('/admin/testimonials', async (c) => {
               : msg === 'deleted' ? '<div class="adm-alert adm-alert-error"><i class="fas fa-trash"></i> Gel&ouml;scht.</div>'
               : msg === 'toggled' ? '<div class="adm-alert adm-alert-success"><i class="fas fa-check-circle"></i> Sichtbarkeit gespeichert.</div>' : ''
   const rows = items.map((t: any) => `
-    <tr>
-      <td><strong>${t.name}</strong><br><small style="color:#7A6550;">${t.role||''}</small></td>
+    <tr data-id="${t.id}">
+      <td class="drag-handle" title="Zum Sortieren ziehen" style="cursor:grab;width:36px;text-align:center;color:#B8A58C;font-size:1.1rem;"><i class="fas fa-grip-vertical"></i></td>
+      <td><strong>${t.name}</strong><br><small style="color:#7A6550;">${t.role||''}</small>${t.source_url ? '<br><small><a href="'+String(t.source_url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" style="color:#D98A2B;"><i class="fas fa-link"></i> Original-Link</a></small>' : ''}</td>
       <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.83rem;color:#7A6550;">${t.text.substring(0,80)}…</td>
       <td>${'★'.repeat(t.stars)}</td>
       <td><span class="adm-badge ${t.active ? 'adm-badge-green' : 'adm-badge-gray'}">${t.active ? 'Aktiv' : 'Inaktiv'}</span></td>
@@ -3340,12 +3362,33 @@ app.get('/admin/testimonials', async (c) => {
       <h2 style="font-size:1.1rem;">Kundenstimmen (${items.length})</h2>
       <a href="/admin/testimonials/neu" class="adm-btn adm-btn-primary"><i class="fas fa-plus"></i> Neue Kundenstimme</a>
     </div>
-    <p style="font-size:0.82rem;color:#7A6550;margin-bottom:16px;"><i class="fas fa-info-circle" style="margin-right:5px;"></i>Aktive Kundenstimmen erscheinen auf der Startseite in einer automatisch wechselnden Slideshow (sofern der Bereich oben eingeblendet ist).</p>
+    <p style="font-size:0.82rem;color:#7A6550;margin-bottom:16px;"><i class="fas fa-info-circle" style="margin-right:5px;"></i>Aktive Kundenstimmen erscheinen auf der Startseite in einer automatisch wechselnden Slideshow (sofern der Bereich oben eingeblendet ist). <strong>Die Reihenfolge ändern Sie per Drag &amp; Drop</strong> (am Griff links ziehen). Sie wird automatisch gespeichert und gilt auch auf der Webseite.</p>
+    <div id="orderMsg" style="display:none;font-size:0.85rem;margin-bottom:12px;padding:8px 12px;border-radius:6px;"></div>
     ${items.length === 0 ? '<p style="color:#7A6550;text-align:center;padding:24px 0;">Noch keine Kundenstimmen. <a href="/admin/testimonials/neu" style="color:#D98A2B;">Jetzt anlegen</a>.</p>' : `
     <table class="adm-table">
-      <thead><tr><th>Name</th><th>Text</th><th>Bewertung</th><th>Status</th><th>Aktionen</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`}
+      <thead><tr><th></th><th>Name</th><th>Text</th><th>Bewertung</th><th>Status</th><th>Aktionen</th></tr></thead>
+      <tbody id="testimonialsSortable">${rows}</tbody>
+    </table>
+    <script src="/static/sortable.min.js"></script>
+    <script>
+    (function(){
+      var tb = document.getElementById('testimonialsSortable');
+      var msg = document.getElementById('orderMsg');
+      function show(ok, text){ msg.style.display='block'; msg.style.background= ok ? '#E6F4EC' : '#FBE9E9'; msg.style.color = ok ? '#1F5E46' : '#8B1A1A'; msg.textContent=text; if(ok) setTimeout(function(){ msg.style.display='none' }, 2500) }
+      if (!tb || typeof Sortable === 'undefined') return;
+      Sortable.create(tb, {
+        handle: '.drag-handle', animation: 150, ghostClass: 'drag-ghost',
+        onEnd: function(){
+          var ids = Array.prototype.map.call(tb.querySelectorAll('tr[data-id]'), function(r){ return parseInt(r.getAttribute('data-id'),10) });
+          fetch('/admin/testimonials/reorder', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({ order: ids }) })
+            .then(function(r){ return r.json() })
+            .then(function(j){ show(!!j.ok, j.ok ? 'Reihenfolge gespeichert.' : 'Fehler beim Speichern der Reihenfolge.') })
+            .catch(function(){ show(false, 'Fehler beim Speichern der Reihenfolge.') })
+        }
+      })
+    })();
+    </script>
+    <style>.drag-ghost{opacity:0.4;background:#FFF6E8;} .drag-handle:active{cursor:grabbing !important;}</style>`}
   </div>`
   return c.html(adminLayout('Kundenstimmen', body, 'testimonials'))
 })
@@ -3361,16 +3404,29 @@ app.post('/admin/testimonials/toggle-visibility', async (c) => {
   return c.redirect('/admin/testimonials?msg=toggled')
 })
 
+app.post('/admin/testimonials/reorder', async (c) => {
+  try {
+    const { order } = await c.req.json<{ order: number[] }>()
+    if (!Array.isArray(order) || order.length === 0 || order.length > 500) return c.json({ ok: false }, 400)
+    const ids = order.map(n => parseInt(String(n), 10))
+    if (ids.some(n => !Number.isInteger(n))) return c.json({ ok: false }, 400)
+    const stmts = ids.map((id, i) => c.env.DB.prepare('UPDATE testimonials SET sort_order=? WHERE id=?').bind(i + 1, id))
+    await c.env.DB.batch(stmts)
+    return c.json({ ok: true })
+  } catch { return c.json({ ok: false }, 400) }
+})
+
 app.get('/admin/testimonials/neu', (c) => {
   return c.html(adminLayout('Neue Kundenstimme', testimonialForm(null), 'testimonials'))
 })
 
 app.post('/admin/testimonials/neu', async (c) => {
   const d = await c.req.parseBody()
+  await ensureTestimonialSourceUrl(c.env.DB)
   const maxRow = await c.env.DB.prepare('SELECT COALESCE(MAX(sort_order),0)+1 AS next FROM testimonials').first<any>()
   await c.env.DB.prepare(
-    'INSERT INTO testimonials (name,role,text,stars,active,sort_order) VALUES (?,?,?,?,?,?)'
-  ).bind(d.name||'', d.role||'', d.text||'', parseInt(d.stars as string)||5, d.active?1:0, maxRow?.next??99).run()
+    'INSERT INTO testimonials (name,role,text,stars,active,sort_order,source_url) VALUES (?,?,?,?,?,?,?)'
+  ).bind(d.name||'', d.role||'', d.text||'', parseInt(d.stars as string)||5, d.active?1:0, maxRow?.next??99, cleanSourceUrl(d.source_url)).run()
   return c.redirect('/admin/testimonials?msg=saved')
 })
 
@@ -3382,8 +3438,9 @@ app.get('/admin/testimonials/:id', async (c) => {
 
 app.post('/admin/testimonials/:id', async (c) => {
   const d = await c.req.parseBody()
-  await c.env.DB.prepare('UPDATE testimonials SET name=?,role=?,text=?,stars=?,active=? WHERE id=?')
-    .bind(d.name||'', d.role||'', d.text||'', parseInt(d.stars as string)||5, d.active?1:0, c.req.param('id')).run()
+  await ensureTestimonialSourceUrl(c.env.DB)
+  await c.env.DB.prepare('UPDATE testimonials SET name=?,role=?,text=?,stars=?,active=?,source_url=? WHERE id=?')
+    .bind(d.name||'', d.role||'', d.text||'', parseInt(d.stars as string)||5, d.active?1:0, cleanSourceUrl(d.source_url), c.req.param('id')).run()
   return c.redirect('/admin/testimonials?msg=saved')
 })
 
@@ -3410,7 +3467,10 @@ function testimonialForm(r: any): string {
       </div>
       <label>Text der Kundenstimme</label>
       <textarea name="text" rows="4" required placeholder="Das Zitat oder die Kundenmeinung…">${r?.text||''}</textarea>
-      <label>Bewertung</label>
+      <label>Link zur Original-Rezension <span style="font-weight:400;color:#7A6550;">(optional)</span></label>
+      <input type="url" name="source_url" value="${v('source_url')}" placeholder="https://www.google.com/maps/reviews/… oder https://g.page/…">
+      <p style="font-size:0.78rem;color:#7A6550;margin:4px 0 0;">Wird unter der Kundenstimme als Link angezeigt (bei Google-Links: „Original-Rezension bei Google anzeigen“) und öffnet in einem neuen Fenster.</p>
+      <label style="margin-top:14px;">Bewertung</label>
       <select name="stars">${starsOpts}</select>
       <div style="margin-top:14px;display:flex;align-items:center;gap:10px;">
         <input type="checkbox" id="test_active" name="active" style="width:auto;" ${r?.active!==0?'checked':''}>
