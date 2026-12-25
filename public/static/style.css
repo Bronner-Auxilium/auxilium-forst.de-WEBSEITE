@@ -2693,12 +2693,18 @@ textarea:focus:not(:focus-visible) {
 .testimonials-wrapper { transition: height 0.35s ease; }
 /* Lange Texte: optisch kürzen (nur mit JS), voller Text bleibt im HTML */
 .testimonials-section.js-clamp .testimonial-slide:not(.is-open) .testimonial-card__text {
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
 }
 .testimonial-card__more { background: none; border: 0; padding: 0; margin: 0 0 14px; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .testimonial-card__more:hover { text-decoration: none; }
 .testimonial-card__more[hidden] { display: none; }
 @media (max-width: 520px) {
   .testimonial-card { padding: 24px 20px; }
-  .testimonials-section.js-clamp .testimonial-slide:not(.is-open) .testimonial-card__text { -webkit-line-clamp: 8; line-clamp: 8; }
 }
+
+/* Kundenstimmen: manuelles Blättern, am Desktop 2 Karten nebeneinander */
+.testimonials-wrapper.is-multi .testimonial-slide { padding: 0 10px; }
+.testimonials-wrapper.is-multi .testimonial-card { max-width: none; }
+.testimonials-wrapper.is-multi { margin: 0 -12px; padding: 8px 12px 16px; }
+.testimonials-count { text-align: center; margin: 12px 0 0; font-size: 0.85rem; color: var(--text-light); }
+.testimonials-btn:focus-visible, .testimonial-card__more:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

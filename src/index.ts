@@ -488,7 +488,7 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
       <h2 id="testimonials-heading">Was unsere Kunden sagen</h2>
       <p style="max-width:520px;margin:14px auto 0;">Das Vertrauen unserer Kunden ist uns das Wichtigste &ndash; lesen Sie selbst.</p>
     </div>
-    <div class="testimonials-wrapper" aria-live="polite">
+    <div class="testimonials-wrapper">
       <div class="testimonials-track" id="testimonialsTrack">
         ${dbTestimonials.map((t: any) => {
           const initials = t.name.split(' ').map((n: string) => n[0]).join('').substring(0,2).toUpperCase()
@@ -517,23 +517,44 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
       </div>
     </div>
     ${dbTestimonials.length > 1 ? `
-    <div class="testimonials-controls" aria-label="Slideshow-Steuerung">
-      <button class="testimonials-btn" id="testPrev" aria-label="Vorherige Kundenstimme"><i class="fas fa-chevron-left"></i></button>
-      <div class="testimonials-dots" role="tablist" aria-label="Kundenstimmen-Navigation">
-        ${dbTestimonials.map((_: any, i: number) => `<button class="testimonials-dot${i===0?' active':''}" data-idx="${i}" aria-label="Kundenstimme ${i+1}" role="tab" aria-selected="${i===0}"></button>`).join('')}
+    <div class="testimonials-controls" aria-label="Kundenstimmen blättern">
+      <button type="button" class="testimonials-btn" id="testPrev" aria-label="Vorherige Kundenstimme"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      <div class="testimonials-dots" aria-hidden="true">
+        ${dbTestimonials.map((_: any, i: number) => `<button type="button" class="testimonials-dot${i===0?' active':''}" data-idx="${i}" tabindex="-1"></button>`).join('')}
       </div>
-      <button class="testimonials-btn" id="testNext" aria-label="N&auml;chste Kundenstimme"><i class="fas fa-chevron-right"></i></button>
+      <button type="button" class="testimonials-btn" id="testNext" aria-label="N&auml;chste Kundenstimme"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
     </div>
+    <p class="testimonials-count" id="testCount" aria-live="polite"></p>
     <script>
     (function() {
       var section = document.querySelector('.testimonials-section');
       var wrapper = document.querySelector('.testimonials-wrapper');
       var track = document.getElementById('testimonialsTrack');
-      var slides = document.querySelectorAll('.testimonial-slide');
-      var dots = document.querySelectorAll('.testimonials-dot');
-      var cur = 0, total = ${dbTestimonials.length}, timer;
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.testimonial-slide'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.testimonials-dot'));
+      var controls = document.querySelector('.testimonials-controls');
+      var countEl = document.getElementById('testCount');
+      var total = slides.length, cur = 0, perView = 1, positions = total;
       section.classList.add('js-clamp');
-      function fit() { wrapper.style.height = slides[cur].offsetHeight + 'px'; }
+      wrapper.classList.add('is-multi');
+      function calcView() {
+        perView = Math.min(window.innerWidth >= 900 ? 2 : 1, total);
+        positions = total - perView + 1;
+        if (cur > positions - 1) cur = positions - 1;
+        slides.forEach(function(s) { s.style.flexBasis = (100 / perView) + '%'; });
+        dots.forEach(function(d, i) { d.style.display = i < positions ? '' : 'none'; });
+        var hide = positions <= 1;
+        controls.style.display = hide ? 'none' : '';
+        countEl.style.display = hide ? 'none' : '';
+      }
+      function fit() {
+        var cards = slides.map(function(s) { return s.querySelector('.testimonial-card'); });
+        cards.forEach(function(c) { c.style.minHeight = ''; });
+        var max = 0;
+        for (var i = cur; i < cur + perView; i++) max = Math.max(max, cards[i].offsetHeight);
+        for (var j = cur; j < cur + perView; j++) cards[j].style.minHeight = max + 'px';
+        wrapper.style.height = (max + 24) + 'px';
+      }
       function setupMore() {
         slides.forEach(function(s) {
           var txt = s.querySelector('.testimonial-card__text');
@@ -544,13 +565,14 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
         fit();
       }
       function goTo(n) {
-        cur = (n + total) % total;
-        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
-        slides.forEach(function(s, i) { if (i === cur) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
-        dots.forEach(function(d,i) {
-          d.classList.toggle('active', i === cur);
-          d.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+        cur = (n + positions) % positions;
+        track.style.transform = 'translateX(-' + (cur * 100 / perView) + '%)';
+        slides.forEach(function(s, i) {
+          if (i >= cur && i < cur + perView) s.removeAttribute('inert'); else s.setAttribute('inert', '');
         });
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === cur); });
+        var from = cur + 1, to = cur + perView;
+        countEl.textContent = perView > 1 ? ('Kundenstimmen ' + from + '–' + to + ' von ' + total) : ('Kundenstimme ' + from + ' von ' + total);
         fit();
       }
       slides.forEach(function(s) {
@@ -559,21 +581,28 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
           var open = s.classList.toggle('is-open');
           btn.textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          clearInterval(timer);
           fit();
-          if (!open) startTimer();
         };
       });
-      var prev = document.getElementById('testPrev'), next = document.getElementById('testNext');
-      if (prev) prev.onclick = function() { clearInterval(timer); goTo(cur-1); startTimer(); };
-      if (next) next.onclick = function() { clearInterval(timer); goTo(cur+1); startTimer(); };
-      dots.forEach(function(d) { d.onclick = function() { clearInterval(timer); goTo(parseInt(this.dataset.idx)); startTimer(); }; });
-      function anyOpen() { return !!document.querySelector('.testimonial-slide.is-open'); }
-      function startTimer() { clearInterval(timer); if (anyOpen()) return; timer = setInterval(function() { goTo(cur+1); }, 7000); }
-      var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(setupMore, 150); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setupMore);
-      window.addEventListener('load', setupMore);
-      setupMore(); goTo(0); startTimer();
+      document.getElementById('testPrev').onclick = function() { goTo(cur - 1); };
+      document.getElementById('testNext').onclick = function() { goTo(cur + 1); };
+      dots.forEach(function(d) { d.onclick = function() { goTo(parseInt(this.dataset.idx, 10)); }; });
+      section.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') { goTo(cur - 1); } else if (e.key === 'ArrowRight') { goTo(cur + 1); }
+      });
+      var sx = null, sy = null;
+      wrapper.addEventListener('touchstart', function(e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      wrapper.addEventListener('touchend', function(e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        sx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(dx < 0 ? cur + 1 : cur - 1);
+      }, { passive: true });
+      function relayout() { calcView(); setupMore(); goTo(cur); }
+      var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(relayout, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+      window.addEventListener('load', relayout);
+      relayout();
     })();
     </script>` : ''}
   </div>
