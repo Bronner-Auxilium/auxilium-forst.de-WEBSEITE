@@ -15,8 +15,7 @@
 
   var btnPlay = document.getElementById('ttsPlay');
   var btnStop = document.getElementById('ttsStop');
-  var labelEl = document.getElementById('ttsPlayLabel');
-  var iconEl = document.getElementById('ttsPlayIcon');
+  var btnToggle = document.getElementById('ttsToggle');
   var statusEl = document.getElementById('ttsStatus');
 
   var voice = null;
@@ -116,19 +115,67 @@
   function render() {
     var playing = state === 'playing';
     var idle = state === 'idle';
-    labelEl.textContent = idle ? 'Seite vorlesen' : (playing ? 'Pause' : 'Fortsetzen');
-    iconEl.className = 'fas ' + (idle || !playing ? 'fa-volume-up' : 'fa-pause');
-    if (!idle && !playing) iconEl.className = 'fas fa-play';
+    root.setAttribute('data-state', state);
+    btnPlay.setAttribute('aria-label', idle ? 'Vorlesen starten' : (playing ? 'Vorlesen pausieren' : 'Vorlesen fortsetzen'));
     btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
     var hadFocus = document.activeElement === btnStop;
     btnStop.hidden = idle;
     if (idle && hadFocus) btnPlay.focus();
-    root.classList.toggle('is-active', !idle);
+    updateOpen();
   }
+
+  /* ── Auf-/Zuklappen (rein optisch, startet NIE die Wiedergabe) ──
+     Vorrang hat der Wiedergabestatus: läuft die Vorlesung, bleibt die Leiste offen. */
+  var wantOpen = false;   // durch Hover / Tippen / Tastatur angefordert
+  var hovering = false;   // Maus befindet sich über dem Element
+  var kbNav = false;      // letzte Interaktion per Tastatur
+  var lastPointer = 'mouse';
+
+  function updateOpen() {
+    var open = state === 'playing' || wantOpen;
+    root.classList.toggle('is-open', open);
+    btnToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btnToggle.setAttribute('aria-label', open ? 'Vorlesefunktion schließen' : 'Vorlesefunktion öffnen');
+  }
+  function setOpen(v) { wantOpen = v; updateOpen(); }
+  function canCollapse() { return state !== 'playing'; }
+
+  root.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') return;      // keine künstlichen Hover-Zustände bei Touch/Stift
+    hovering = true;
+    setOpen(true);
+  });
+  root.addEventListener('pointerleave', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    hovering = false;
+    if (canCollapse() && !root.contains(document.activeElement && kbNav ? document.activeElement : null)) setOpen(false);
+  });
+  root.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; kbNav = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) kbNav = true; }, true);
+
+  btnToggle.addEventListener('click', function (e) {
+    // Maus: Leiste ist durch Hover schon offen -> offen lassen. Touch/Tastatur: umschalten.
+    if (lastPointer === 'mouse' && e.detail > 0 && hovering) { setOpen(true); return; }
+    if (state === 'playing') { setOpen(true); return; }
+    setOpen(!wantOpen);
+  });
+
+  root.addEventListener('focusin', function () { if (kbNav) setOpen(true); });
+  root.addEventListener('focusout', function (e) {
+    var next = e.relatedTarget;
+    if (next && root.contains(next)) return;
+    if (canCollapse() && !hovering) setOpen(false);
+  });
+
+  // Tippen/Klicken außerhalb schließt die Leiste – aber nie während der Wiedergabe
+  document.addEventListener('pointerdown', function (e) {
+    if (root.contains(e.target)) return;
+    if (canCollapse()) { hovering = false; setOpen(false); }
+  });
 
   /* ── Wiedergabe ─────────────────────────────────────────────── */
   function speakCurrent() {
-    if (idx >= chunks.length) { state = 'idle'; idx = 0; render(); say('Vorlesen beendet.'); return; }
+    if (idx >= chunks.length) { state = 'idle'; idx = 0; wantOpen = hovering; render(); say('Vorlesen beendet.'); return; }
     var t = token;
     var u = new window.SpeechSynthesisUtterance(chunks[idx]);
     u.lang = 'de-DE';
@@ -142,7 +189,7 @@
     u.onerror = function (e) {
       if (t !== token) return;
       if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-      state = 'idle'; idx = 0; render(); say('Vorlesen nicht möglich.');
+      state = 'idle'; idx = 0; wantOpen = hovering; render(); say('Vorlesen nicht möglich.');
     };
     synth.speak(u);
   }
@@ -183,6 +230,7 @@
     token++;
     idx = 0;
     synth.cancel();
+    wantOpen = hovering;
     render();
     if (!silent) say('Vorlesen gestoppt.');
   }
@@ -193,7 +241,11 @@
     else resume();
   });
   btnStop.addEventListener('click', function () { stop(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state !== 'idle') stop(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (state !== 'idle') stop(false);
+    else if (wantOpen) { setOpen(false); }
+  });
   window.addEventListener('pagehide', function () { synth.cancel(); });
   window.addEventListener('beforeunload', function () { synth.cancel(); });
 

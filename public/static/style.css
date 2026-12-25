@@ -2713,12 +2713,71 @@ textarea:focus:not(:focus-visible) {
 .testimonial-card { display: flex; flex-direction: column; }
 .testimonial-card__body { flex: 1 1 auto; }
 
-/* Vorlese-Leiste (Web Speech API) */
+/* ─── Vorlesen: dezenter Floating-Button (Web Speech API) ─────────────
+   Ruhezustand: kleiner, teiltransparenter Lautsprecher. Aufgeklappt per Hover (Maus),
+   Tippen (Touch) oder Tastaturfokus; währenddessen Wiedergabe bleibt es offen. */
 .tts[hidden] { display: none; }
-.tts { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
-.tts__inner { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-.tts__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
-.tts__btn:hover { background: var(--accent); color: #fff; }
-.tts__btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-.tts__btn[hidden] { display: none; }
-.tts.is-active .tts__btn--play { background: var(--accent); color: #fff; }
+.tts {
+  position: fixed;
+  right: calc(28px + env(safe-area-inset-right, 0px));
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 990;
+  display: flex; flex-direction: row-reverse; align-items: center;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(44, 32, 24, 0.14);
+  opacity: 0.7;
+  transition: opacity .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.tts.is-open, .tts:focus-within { opacity: 1; box-shadow: 0 6px 22px rgba(44, 32, 24, 0.2); background: rgba(255, 255, 255, 0.97); }
+.tts:not([data-state="idle"]) { opacity: 1; }
+.tts__toggle {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--accent); cursor: pointer;
+  display: grid; place-items: center;
+}
+.tts__toggle svg { transition: transform .25s ease; }
+.tts.is-open .tts__toggle svg { transform: scale(1.12); }
+.tts__waves { opacity: 0; transition: opacity .25s ease; }
+.tts.is-open .tts__waves, .tts:not([data-state="idle"]) .tts__waves { opacity: 1; }
+.tts__bar {
+  display: flex; align-items: center; gap: 6px;
+  height: 44px; box-sizing: border-box; padding: 4px 2px 4px 0;
+  max-width: 0; overflow: hidden; white-space: nowrap;
+  opacity: 0; visibility: hidden;
+  transition: max-width .3s ease, opacity .2s ease, visibility 0s linear .3s;
+}
+.tts.is-open .tts__bar {
+  max-width: 360px; opacity: 1; visibility: visible; padding-left: 0;
+  transition: max-width .3s ease, opacity .25s ease .08s, visibility 0s;
+}
+.tts__label { flex: none; padding: 0 6px 0 16px; font-size: 0.9rem; font-weight: 600; line-height: 1.25; color: var(--text); }
+.tts__ctl {
+  position: relative; flex: none; width: 36px; height: 36px; padding: 0; margin: 0;
+  display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 2px solid var(--accent);
+  background: var(--accent); color: #fff;
+  transition: background-color .2s ease, color .2s ease;
+}
+.tts__ctl--stop { background: #fff; color: var(--accent); }
+.tts__ctl[hidden] { display: none; }
+.tts__ctl::after { content: ""; position: absolute; inset: -4px; } /* größere Touch-Fläche */
+.tts__ctl .tts__i-pause { display: none; }
+.tts[data-state="playing"] .tts__ctl--play .tts__i-play { display: none; }
+.tts[data-state="playing"] .tts__ctl--play .tts__i-pause { display: block; }
+.tts button:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .tts__ctl--play:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .tts__ctl--stop:hover { background: var(--accent-light); }
+  .tts__toggle:hover { background: var(--accent-light); }
+}
+@media (max-width: 420px) {
+  .tts__label { white-space: normal; width: 124px; padding-left: 14px; font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tts, .tts * { transition: none !important; }
+}
+@media print { .tts { display: none !important; } }

@@ -5,7 +5,7 @@ import { pflegereform2027Article } from './ratgeber/pflegereform2027'
 
 type Bindings = { DB: D1Database; MEDIA: KVNamespace; ADMIN_PASSWORD: string }
 // Cache-Busting für statische Dateien: bei jedem Deploy mit geänderten CSS/JS-Dateien erhöhen
-const ASSET_V = '20261225d'
+const ASSET_V = '20261225f'
 
 const app = new Hono<{ Bindings: Bindings }>()
 
@@ -184,7 +184,7 @@ ${infoBannerHtml}<div id="siteHeader" class="site-header"><nav class="navbar" id
     </button>
   </div>
 </nav></div><!-- /.site-header -->
-${body}
+${body.includes('<main') ? body : `<main id="main-content" tabindex="-1">${body}</main>`}
 <footer class="footer" role="contentinfo">
   <div class="container">
     <div class="footer__grid">
@@ -284,10 +284,27 @@ ${body}
 </div>
 <div id="cookieBannerBackdrop" class="cookie-banner-backdrop" style="display:none;" onclick="saveCookieSettings()"></div>
 
+<div id="tts" class="tts" data-state="idle" hidden>
+  <button type="button" id="ttsToggle" class="tts__toggle" aria-expanded="false" aria-controls="ttsBar" aria-label="Vorlesefunktion öffnen">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="tts__waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div id="ttsBar" class="tts__bar" role="group" aria-labelledby="ttsLabel">
+    <span id="ttsLabel" class="tts__label">Inhalte der Webseite vorlesen</span>
+    <button type="button" id="ttsPlay" class="tts__ctl tts__ctl--play" aria-label="Vorlesen starten">
+      <svg class="tts__i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="tts__i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" id="ttsStop" class="tts__ctl tts__ctl--stop" aria-label="Vorlesen beenden" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <span id="ttsStatus" class="sr-only" role="status" aria-live="polite"></span>
+</div>
 <button class="scroll-top" id="scrollTop" aria-label="Nach oben scrollen">
   <i class="fas fa-chevron-up" aria-hidden="true"></i>
 </button>
 <script src="/static/app.js?v=${ASSET_V}" defer></script>
+<script src="/static/vorlesen.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`
 }
@@ -380,19 +397,6 @@ app.get('/', async (c) => {
       </a>`).join('\n')
 
   const body = `
-<div id="tts" class="tts" role="region" aria-label="Vorlesefunktion" hidden>
-  <div class="container tts__inner">
-    <button type="button" id="ttsPlay" class="tts__btn tts__btn--play" aria-pressed="false">
-      <i id="ttsPlayIcon" class="fas fa-volume-up" aria-hidden="true"></i>
-      <span id="ttsPlayLabel">Seite vorlesen</span>
-    </button>
-    <button type="button" id="ttsStop" class="tts__btn tts__btn--stop" hidden>
-      <i class="fas fa-stop" aria-hidden="true"></i>
-      <span>Stopp</span>
-    </button>
-    <span id="ttsStatus" class="sr-only" role="status" aria-live="polite"></span>
-  </div>
-</div>
 <main id="main-content" tabindex="-1">
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero__bg-shapes" aria-hidden="true">
@@ -687,8 +691,7 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
     </div>
   </div>
 </section>
-</main>
-<script src="/static/vorlesen.js?v=${ASSET_V}" defer></script>`
+</main>`
   return c.html(layout('Pflegeberatung Bruchsal &amp; Pflegeberatung Forst &ndash; Hauswirtschaftliche Hilfe Forst | Auxilium', 'Ihre Pflegeberatung Bruchsal &amp; Pflegeberatung Forst: Betreuung, Hauswirtschaftliche Hilfe Forst (Baden) &ndash; feste Bezugsperson, Abrechnung &uuml;ber die Pflegekasse.', body, { ...S, _keywords: 'pflegeberatung bruchsal, pflegeberatung forst, hauswirtschaftliche hilfe forst, pflegeberatung, pflege zu hause, betreuung und hauswirtschaft' }))
 })
 
