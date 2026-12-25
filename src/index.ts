@@ -1514,9 +1514,9 @@ app.get('/pflege/bruchsal-76646', async (c) => {
   <div class="container">
     <div class="text-center mb-12">
       <span class="section-label">Pflege in Bruchsal</span>
-      <h2>Auxilium in Bruchsal</h2>
-      <p>Als Ihre pers&ouml;nliche Pflegeberatung und Alltagsbegleitung bin ich direkt vor Ort &ndash;
-      in Bruchsal und Umgebung. Keine wechselnden Kr&auml;fte, sondern eine feste Bezugsperson,
+      <h2>Pflegeberatung in Bruchsal</h2>
+      <p>Als Ihre pers&ouml;nliche Pflegeberatung und Alltagsbegleitung bin ich f&uuml;r Sie direkt vor Ort &ndash;
+      Keine wechselnden Kr&auml;fte, sondern eine feste Bezugsperson,
       die Sie und Ihre Familie kennt.</p>
     </div>
     <div class="grid-3">
@@ -1547,7 +1547,7 @@ app.get('/pflege/bruchsal-76646', async (c) => {
     <div class="text-center mb-12">
       <span class="section-label">Alle Stadtteile</span>
       <h2>Betreuung zu Hause &ndash; in allen Stadtteilen von Bruchsal</h2>
-      <p>Ob Bruchsal Kernstadt, Odenheim, Untergrombach, Heidelsheim oder B&uuml;chenau &ndash; ich bin
+      <p>Ob in Bruchsal (inkl. aller Ortsteile wie B&uuml;chenau, Heidelsheim, Helmsheim, Obergrombach oder Untergrombach) und Umgebung sind mein Team und ich bin
       f&uuml;r Sie da. Mit einer festen Bezugsperson, flexiblen Einsatzzeiten und dem
       Kombipaket aus Betreuung und Hauswirtschaft in einem Termin.</p>
     </div>
