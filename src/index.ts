@@ -495,17 +495,21 @@ ${(S.show_testimonials !== '0') && dbTestimonials.length > 0 ? `
           const stars = '★'.repeat(Math.min(5, Math.max(1, t.stars)))
           return `<div class="testimonial-slide">
             <div class="testimonial-card">
-              <div class="testimonial-card__quote" aria-hidden="true">&bdquo;</div>
-              <div class="testimonial-card__stars" aria-label="${t.stars} von 5 Sternen">${stars}</div>
-              <p class="testimonial-card__text">${t.text.replace(/&amp;/g,'&')}</p>
-              ${t.source_url ? `<p class="testimonial-card__source"><a href="${String(t.source_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${sourceLinkLabel(String(t.source_url))}</a></p>` : ''}
-              <div class="testimonial-card__author">
-                <div class="testimonial-card__avatar">${initials}</div>
-                <div>
-                  <div class="testimonial-card__name">${t.name}</div>
-                  ${t.role ? `<div class="testimonial-card__role">${t.role}</div>` : ''}
+              <div class="testimonial-card__header">
+                <div class="testimonial-card__author">
+                  <div class="testimonial-card__avatar" aria-hidden="true">${initials}</div>
+                  <div>
+                    <div class="testimonial-card__name">${t.name}</div>
+                    ${t.role ? `<div class="testimonial-card__role">${t.role}</div>` : ''}
+                  </div>
                 </div>
+                <div class="testimonial-card__stars" aria-label="${t.stars} von 5 Sternen">${stars}</div>
               </div>
+              <div class="testimonial-card__body">
+                <div class="testimonial-card__quote" aria-hidden="true">&bdquo;</div>
+                <p class="testimonial-card__text">${t.text.replace(/&amp;/g,'&')}</p>
+              </div>
+              ${t.source_url ? `<p class="testimonial-card__source"><a href="${String(t.source_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${sourceLinkLabel(String(t.source_url))}</a></p>` : ''}
             </div>
           </div>`
         }).join('')}

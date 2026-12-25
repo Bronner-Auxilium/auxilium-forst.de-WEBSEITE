@@ -2680,3 +2680,13 @@ textarea:focus:not(:focus-visible) {
 .testimonial-card__source a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .testimonial-card__source a:hover { text-decoration: none; }
 .testimonial-card__source i { font-size: 0.75rem; margin-right: 4px; }
+
+/* Kundenstimmen: Kopfzeile (Name links, Sterne rechts), darunter Text und Link */
+.testimonial-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.testimonial-card__header .testimonial-card__stars { margin: 0; white-space: nowrap; font-size: 1.1rem; }
+.testimonial-card__body { position: relative; }
+.testimonial-card__body { padding-top: 30px; }
+.testimonial-card__body .testimonial-card__quote { top: -24px; left: -4px; font-size: 3rem; }
+.testimonial-card__body .testimonial-card__text { padding-top: 0; margin-bottom: 18px; }
+.testimonial-card .testimonial-card__source { margin: 0; }
+@media (max-width: 520px) { .testimonial-card { padding: 28px 22px; } }
